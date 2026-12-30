@@ -2,29 +2,49 @@
 
   <header class="header">
 
-    <div class="logo">Fanar<span>.</span></div>
+    <div class="brand">
+      <div class="logo">Fanar<span>.</span></div>
+      <div class="brand-subtitle">LIVE STUDIO</div>
+    </div>
 
-   <span class="status"
+    <span class="status"
       [class.connected]="!isTape && connectionStatus() === 'Connected'"
       [class.reconnecting]="!isTape && connectionStatus() === 'Reconnecting...'"
       [class.disconnected]="!isTape && connectionStatus() === 'Disconnected'">
 
-  <span class="status-dot"></span>
+      <span class="status-dot"></span>
 
-  {{ isTape ? 'Simulation Mode' : connectionStatus() }}
+      {{ isTape ? 'Simulation Mode' : connectionStatus() }}
 
-</span>
+    </span>
 
   </header>
+
+  <div class="section-heading">
+
+    <div>
+      <span class="eyebrow">FANAR STUDIO / M02</span>
+      <h1>Live Room</h1>
+      <p>Connect. React. Experience.</p>
+    </div>
+
+    <span class="room-label">ROOM / {{ roomId }}</span>
+
+  </div>
 
   <section class="live-screen">
 
     <div class="video-area">
 
+      <div class="screen-label">
+        <span></span>
+        LIVE ROOM
+      </div>
+
       <div class="video-placeholder">
-        <span>◉</span>
-        <h2>Fanar Live</h2>
-        <p>Video preview unavailable</p>
+        <div class="play-icon">▶</div>
+        <h2>Fanar Live Studio</h2>
+        <p>Waiting for video feed</p>
       </div>
 
     </div>
@@ -61,13 +81,20 @@
         </div>
 
       }
+
     }
 
     <div class="bottom-bar">
 
       <div class="room-info">
-        <h3>Campus Live</h3>
-        <p>University broadcast room</p>
+
+        <div class="room-avatar">F</div>
+
+        <div>
+          <h3>Campus Live</h3>
+          <p>University broadcast room</p>
+        </div>
+
       </div>
 
       <div class="actions">
@@ -99,10 +126,11 @@
             </ng-container>
 
           }
+
         }
 
         @if (error()) {
-          <p>{{ error() }}</p>
+          <p class="error-message">{{ error() }}</p>
         }
 
       </div>
@@ -110,5 +138,10 @@
     </div>
 
   </section>
+
+  <footer class="studio-footer">
+    <span>FANAR / M02 HEARTS</span>
+    <span>Real-time interaction</span>
+  </footer>
 
 </main>
