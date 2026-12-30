@@ -1,0 +1,31 @@
+<div class="energy-card" [style.--energy-color]="color()">
+
+  <div class="energy-header">
+    <span>Heart Energy</span>
+    <strong>{{ energy() }}%</strong>
+  </div>
+
+  <div class="heart-glow"
+       [style.animation-duration]="
+         (1.6 - energy() / 100) + 's'">
+    ♥
+  </div>
+
+  <div class="energy-status">
+    {{ status() }}
+  </div>
+
+  <div class="energy-track"
+       role="progressbar"
+       aria-label="Heart Energy"
+       aria-valuemin="0"
+       aria-valuemax="100"
+       [attr.aria-valuenow]="energy()">
+
+    <div class="energy-fill"
+         [style.width.%]="energy()">
+    </div>
+
+  </div>
+
+</div>

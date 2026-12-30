@@ -1,0 +1,43 @@
+.total {
+    color: #ff427d;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.floating-hearts {
+    position: relative;
+    height: 260px;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: 0;
+    color: #ff427d;
+    font-size: 32px;
+    animation: floatHeart 2s ease-out forwards;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-130px) scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-260px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heart {
+        animation-duration: 0.1s;
+    }
+}

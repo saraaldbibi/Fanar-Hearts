@@ -1,0 +1,6 @@
+@Fanar.Api_HostAddress = http://localhost:5074
+
+GET {{Fanar.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

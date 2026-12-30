@@ -1,0 +1,27 @@
+# Angular
+node_modules/
+.angular/
+dist/
+
+# ASP.NET Core
+bin/
+obj/
+
+# IDE
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Operating System
+.DS_Store
+Thumbs.db

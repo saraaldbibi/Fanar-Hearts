@@ -1,0 +1,114 @@
+<main class="live-page">
+
+  <header class="header">
+
+    <div class="logo">Fanar<span>.</span></div>
+
+   <span class="status"
+      [class.connected]="!isTape && connectionStatus() === 'Connected'"
+      [class.reconnecting]="!isTape && connectionStatus() === 'Reconnecting...'"
+      [class.disconnected]="!isTape && connectionStatus() === 'Disconnected'">
+
+  <span class="status-dot"></span>
+
+  {{ isTape ? 'Simulation Mode' : connectionStatus() }}
+
+</span>
+
+  </header>
+
+  <section class="live-screen">
+
+    <div class="video-area">
+
+      <div class="video-placeholder">
+        <span>◉</span>
+        <h2>Fanar Live</h2>
+        <p>Video preview unavailable</p>
+      </div>
+
+    </div>
+
+    @for (layer of heartLayers; track layer.component) {
+
+      @if (layer.order === 30) {
+
+        <div class="energy-slot">
+
+          <ng-container
+            *ngComponentOutlet="
+              layer.component;
+              inputs: {
+                roomId: roomId,
+                active: ready()
+              }
+            ">
+          </ng-container>
+
+        </div>
+
+      } @else {
+
+        <div class="hearts-slot">
+
+          <ng-container
+            *ngComponentOutlet="
+              layer.component;
+              inputs: { roomId: roomId }
+            ">
+          </ng-container>
+
+        </div>
+
+      }
+    }
+
+    <div class="bottom-bar">
+
+      <div class="room-info">
+        <h3>Campus Live</h3>
+        <p>University broadcast room</p>
+      </div>
+
+      <div class="actions">
+
+        @if (isTape) {
+
+          <button class="tape-button"
+                  (click)="playTape(1)">
+            ▶ Tape 1x
+          </button>
+
+          <button class="tape-button"
+                  (click)="playTape(4)">
+            ▶ Tape 4x
+          </button>
+
+        }
+
+        @if (ready()) {
+
+          @for (layer of bottomLayers;
+                track layer.component) {
+
+            <ng-container
+              *ngComponentOutlet="
+                layer.component;
+                inputs: { roomId: roomId }
+              ">
+            </ng-container>
+
+          }
+        }
+
+        @if (error()) {
+          <p>{{ error() }}</p>
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>

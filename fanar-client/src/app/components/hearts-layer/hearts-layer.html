@@ -1,0 +1,15 @@
+<div class="total">
+  ♥ {{ total() }}
+</div>
+
+<div class="floating-hearts">
+  @for (heart of hearts(); track heart.id) {
+
+    <span class="heart"
+          [style.left.px]="heart.left"
+          (animationend)="removeHeart(heart.id)">
+      ♥
+    </span>
+
+  }
+</div>
