@@ -1,22 +1,34 @@
 # Fanar – Hearts Module (M02)
 
-A real-time heart reaction module for the Fanar live streaming platform, designed to deliver smooth, synchronized, and efficient audience interactions.
+A real-time heart reaction module for the Fanar live streaming platform, featuring a modern dark interface, synchronized audience interactions, and efficient event processing.
 
 ## Technologies Used
 
-- Angular
-- ASP.NET Core Web API
-- SignalR
-- RxJS
-- Angular Signals
-- TypeScript
-- CSS Animations
+| Frontend | Backend |
+|---|---|
+| Angular | ASP.NET Core Web API |
+| TypeScript | C# |
+| RxJS | SignalR |
+| Angular Signals | .NET |
+| HTML & CSS | WebSocket Communication |
+
+## Project Structure
+
+```text
+Fanar/
+├── frontend/
+├── backend/
+├── .gitignore
+└── README.md
+```
 
 ## Main Features
 
+- Modern and responsive dark interface.
 - Real-time heart reactions.
 - Heart batching every 250 milliseconds.
 - Synchronized reaction counters.
+- Animated floating hearts.
 - Duplicate event prevention.
 - Automatic reconnection and event recovery.
 - Live connection status.
@@ -24,7 +36,9 @@ A real-time heart reaction module for the Fanar live streaming platform, designe
 
 ## Additional Feature – Heart Energy
 
-A dynamic visual indicator that responds to audience engagement and changes color according to interaction intensity.
+Heart Energy is a dynamic visual indicator that reflects audience engagement in real time.
+
+Its color intensity increases as audience interactions become more frequent and gradually decreases when engagement slows down.
 
 ## Performance Testing
 
@@ -40,26 +54,49 @@ A dynamic visual indicator that responds to audience engagement and changes colo
 
 ## Running the Project
 
-### Backend
+### 1. Backend
+
+Open a terminal in the project root:
 
 ```bash
-cd Fanar.Api
+cd backend
 dotnet restore
-dotnet run
+dotnet run --urls http://localhost:5000
 ```
 
-### Frontend
+Backend URL: http://localhost:5000
+
+### 2. Frontend
+
+Open a separate terminal in the project root:
 
 ```bash
-cd fanar-client
+cd frontend
 npm install
 ng serve
 ```
 
-Open: http://localhost:4200/live/r1
+Frontend URL: http://localhost:4200
+
+### 3. Live Room
+
+Open the following URL in your browser:
+
+http://localhost:4200/live/r1
+
+Both the frontend and backend must be running for real-time communication.
+
+## Simulation Mode
+
+Show Tape allows testing recorded interaction events without requiring real viewers.
+
+- **Tape 1x:** Normal playback speed.
+- **Tape 4x:** Accelerated playback for stress testing.
 
 ## Academic Project
 
-Modern Web Technologies – Fanar Platform
+**Course:** Modern Web Technologies
 
-Module: M02 – Hearts
+**Project:** Fanar Platform
+
+**Module:** M02 – Hearts
